@@ -3,8 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>ACQM - Plataforma de Sustentación Estratégica</title>
-    <!-- Tailwind CSS CDN para Estilizado Premium -->
+    <title>ACQM - Centro de Control e Inteligencia de Negocios</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <script>
         tailwind.config = {
@@ -12,568 +11,435 @@
                 extend: {
                     colors: {
                         agtech: {
-                            dark: '#001E3D',      // Azul Marino Profundo
-                            light: '#F8FAFC',     // Fondo Claro
-                            blue: '#0284C7',      // Azul Tecnológico
-                            green: '#4D9C23',     // Verde Caña Orgánica
-                            accent: '#F59E0B'     // Amarillo/Naranja de Alerta
+                            dark: '#001E3D',      
+                            deep: '#000F1F',      
+                            blue: '#0284C7',      
+                            green: '#4D9C23',     
+                            accent: '#F59E0B'     
                         }
                     }
                 }
             }
         }
     </script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
     <style>
         .tab-content { display: none; }
         .tab-content.active { display: block; }
-        .custom-bar { transition: height 0.5s ease-in-out, background-color 0.3s; }
+        .transition-all-custom { transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1); }
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: #000F1F; }
+        ::-webkit-scrollbar-thumb { background: #1e293b; border-radius: 10px; }
     </style>
 </head>
-<body class="bg-slate-900 text-slate-100 font-sans min-h-screen flex">
+<body class="bg-agtech-deep text-slate-200 font-sans min-h-screen flex flex-col md:flex-row">
 
-    <!-- SIDEBAR PERSISTENTE DE NAVEGACIÓN GUIADA -->
-    <aside class="w-80 bg-agtech-dark flex flex-col justify-between border-r border-slate-800 shrink-0">
+    <aside class="w-full md:w-80 bg-agtech-dark flex flex-col border-r border-white/10 shrink-0">
         <div class="p-6">
-            <!-- Brand / Logo Simulado -->
-            <div class="flex items-center gap-3 mb-8 pb-4 border-b border-slate-800">
-                <div class="w-10 h-10 rounded-full bg-gradient-to-br from-agtech-blue to-agtech-green flex items-center justify-center font-bold text-white text-lg">AQ</div>
-                <div>
-                    <h1 class="font-bold text-xl tracking-wider text-white">PROYECTO ACQM</h1>
-                    <p class="text-xs text-agtech-green font-semibold tracking-widest">AGTECH PRECISION</p>
+            <div class="flex flex-col items-center mb-8">
+                <img src="logo.png" alt="ACQM Logo" class="w-32 h-32 object-contain mb-3 drop-shadow-2xl">
+                <div class="text-center">
+                    <h1 class="text-lg font-bold tracking-tighter text-white">PROYECTO APCM (ACQM)</h1>
+                    <p class="text-[9px] text-agtech-green font-black tracking-[0.2em] uppercase">Precision Agriculture</p>
                 </div>
             </div>
 
-            <!-- Menú de Pestañas -->
-            <nav class="space-y-2">
-                <button onclick="switchTab('tab-diagnostico')" id="btn-tab-diagnostico" class="tab-btn w-full flex items-center gap-3 px-4 py-3 rounded-lg text-sm font-medium transition-all bg-agtech-blue text-white shadow-lg shadow-blue-900/30">
-                    <span>📊</span> Crisis Laboral Histórica
+            <nav class="space-y-1">
+                <button onclick="switchTab('tab-diagnostico')" id="btn-tab-diagnostico" class="tab-btn w-full flex items-center gap-3 px-4 py-2.5 rounded-xl text-xs font-bold transition-all bg-agtech-blue text-white shadow-lg shadow-blue-500/20">
+                    <i class="fa-solid fa-chart-line w-4"></i> Diagnóstico Histórico
                 </button>
-                <button onclick="switchTab('tab-monitoreo')" id="btn-tab-monitoreo" class="tab-btn w-full flex items-center gap-3 px-4 py-3 rounded-lg text-sm font-medium transition-all text-slate-400 hover:bg-slate-800 hover:text-slate-100">
-                    <span>🖥️</span> Panel de Monitoreo (Mockup)
+                <button onclick="switchTab('tab-ecosistema')" id="btn-tab-ecosistema" class="tab-btn w-full flex items-center gap-3 px-4 py-2.5 rounded-xl text-xs font-bold transition-all text-slate-400 hover:bg-white/5 hover:text-white">
+                    <i class="fa-solid fa-network-wired w-4"></i> Ecosistema ACQM
                 </button>
-                <button onclick="switchTab('tab-roi')" id="btn-tab-roi" class="tab-btn w-full flex items-center gap-3 px-4 py-3 rounded-lg text-sm font-medium transition-all text-slate-400 hover:bg-slate-800 hover:text-slate-100">
-                    <span>📈</span> Justificación Agrícola (ROI)
+                <button onclick="switchTab('tab-bsc')" id="btn-tab-bsc" class="tab-btn w-full flex items-center gap-3 px-4 py-2.5 rounded-xl text-xs font-bold transition-all text-slate-400 hover:bg-white/5 hover:text-white">
+                    <i class="fa-solid fa-table-columns w-4"></i> Balanced Scorecard
                 </button>
-                <button onclick="switchTab('tab-financiera')" id="btn-tab-financiera" class="tab-btn w-full flex items-center gap-3 px-4 py-3 rounded-lg text-sm font-medium transition-all text-slate-400 hover:bg-slate-800 hover:text-slate-100">
-                    <span>💰</span> Viabilidad y Simulador
+                <button onclick="switchTab('tab-monitoreo')" id="btn-tab-monitoreo" class="tab-btn w-full flex items-center gap-3 px-4 py-2.5 rounded-xl text-xs font-bold transition-all text-slate-400 hover:bg-white/5 hover:text-white">
+                    <i class="fa-solid fa-display w-4"></i> Panel de Monitoreo
                 </button>
-                <button onclick="switchTab('tab-cronograma')" id="btn-tab-cronograma" class="tab-btn w-full flex items-center gap-3 px-4 py-3 rounded-lg text-sm font-medium transition-all text-slate-400 hover:bg-slate-800 hover:text-slate-100">
-                    <span>📅</span> Ruta de Ejecución (Gantt)
+                <button onclick="switchTab('tab-financiera')" id="btn-tab-financiera" class="tab-btn w-full flex items-center gap-3 px-4 py-2.5 rounded-xl text-xs font-bold transition-all text-slate-400 hover:bg-white/5 hover:text-white">
+                    <i class="fa-solid fa-vault w-4"></i> Viabilidad Financiera
+                </button>
+                <button onclick="switchTab('tab-sensibilidad')" id="btn-tab-sensibilidad" class="tab-btn w-full flex items-center gap-3 px-4 py-2.5 rounded-xl text-xs font-bold transition-all text-slate-400 hover:bg-white/5 hover:text-white">
+                    <i class="fa-solid fa-sliders w-4"></i> Matriz de Sensibilidad
+                </button>
+                <button onclick="switchTab('tab-vision')" id="btn-tab-vision" class="tab-btn w-full flex items-center gap-3 px-4 py-2.5 rounded-xl text-xs font-bold transition-all text-slate-400 hover:bg-white/5 hover:text-white">
+                    <i class="fa-solid fa-leaf w-4"></i> Visión Estratégica
+                </button>
+                <button onclick="switchTab('tab-cronograma')" id="btn-tab-cronograma" class="tab-btn w-full flex items-center gap-3 px-4 py-2.5 rounded-xl text-xs font-bold transition-all text-slate-400 hover:bg-white/5 hover:text-white">
+                    <i class="fa-solid fa-calendar-check w-4"></i> Ruta de Ejecución
                 </button>
             </nav>
         </div>
-
-        <!-- Footer del Sidebar con Estado Base -->
-        <div class="p-6 border-t border-slate-800 bg-slate-950/40">
-            <div class="flex items-center justify-between text-xs mb-2">
-                <span class="text-slate-400">Estado de Línea Base:</span>
-                <span class="px-2 py-0.5 rounded bg-agtech-accent/20 text-agtech-accent font-bold">PRE-INICIO</span>
-            </div>
-            <p class="text-[11px] text-slate-500 leading-relaxed">Listo para sincronización periférica con Firebase y procesamiento de datos vía Groq.</p>
+        <div class="mt-auto p-4 border-t border-white/5 bg-black/20 text-[10px] text-slate-500">
+            Sincronización Stack Activa (Firebase/GROQ)
         </div>
     </aside>
 
-    <!-- ÁREA PRINCIPAL DE CONTENIDO DINÁMICO -->
-    <main class="flex-1 bg-slate-950 overflow-y-auto p-10">
-
-        <!-- PESTAÑA 1: CRISIS LABORAL HISTÓRICA (NUEVA PANTALLA DE DOLOR) -->
-        <section id="tab-diagnostico" class="tab-content active space-y-8">
-            <div class="border-b border-slate-800 pb-4">
-                <h2 class="text-3xl font-bold text-white">Análisis de Deserción y Ausentismo Laboral</h2>
-                <p class="text-slate-400 mt-1">Datos históricos consolidados en las tareas manuales de campo (Valle del Cauca y Cauca).</p>
+    <main class="flex-1 flex flex-col min-h-screen overflow-y-auto">
+        
+        <header class="h-16 border-b border-white/5 flex items-center justify-between px-8 bg-agtech-deep/90 sticky top-0 z-40 backdrop-blur">
+            <div class="text-xs font-bold text-slate-400">
+                <span class="text-agtech-green font-black">INGENIO VALLE</span> <i class="fa-solid fa-chevron-right text-[8px] mx-1"></i> <span id="header-breadcrumb" class="text-white uppercase">DIAGNÓSTICO HISTÓRICO</span>
             </div>
+            <span class="text-[10px] bg-agtech-accent/10 text-agtech-accent px-2 py-0.5 rounded border border-agtech-accent/20 font-black">PLANEACIÓN CONTROLADA</span>
+        </header>
 
-            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
-                <!-- Gráfico 1: Deserción Histórica Anual -->
-                <div class="bg-agtech-dark p-6 rounded-xl border border-slate-800">
-                    <h3 class="text-lg font-semibold text-slate-200 mb-2">Tasa de Deserción Anual en Cuadrillas Manuales</h3>
-                    <p class="text-xs text-slate-400 mb-6">Porcentaje de personal que abandona definitivamente las labores de deshierbe por año.</p>
-                    
-                    <div class="h-64 flex items-end justify-between gap-4 pt-4 border-b border-slate-700 px-4">
-                        <div class="flex flex-col items-center w-full gap-2">
-                            <span class="text-xs font-bold text-slate-400">18%</span>
-                            <div class="w-full bg-slate-700 h-12 rounded-t transition-all"></div>
-                            <span class="text-xs font-medium text-slate-400 mt-1">2022</span>
-                        </div>
-                        <div class="flex flex-col items-center w-full gap-2">
-                            <span class="text-xs font-bold text-slate-400">25%</span>
-                            <div class="w-full bg-slate-600 h-20 rounded-t transition-all"></div>
-                            <span class="text-xs font-medium text-slate-400 mt-1">2023</span>
-                        </div>
-                        <div class="flex flex-col items-center w-full gap-2">
-                            <span class="text-xs font-bold text-slate-400">42%</span>
-                            <div class="w-full bg-slate-500 h-36 rounded-t transition-all"></div>
-                            <span class="text-xs font-medium text-slate-400 mt-1">2024</span>
-                        </div>
-                        <div class="flex flex-col items-center w-full gap-2">
-                            <span class="text-xs font-bold text-agtech-accent">60%</span>
-                            <div class="w-full bg-gradient-to-t from-amber-600 to-agtech-accent h-56 rounded-t transition-all animate-pulse"></div>
-                            <span class="text-xs font-bold text-agtech-accent mt-1">2025-26</span>
-                        </div>
-                    </div>
-                </div>
+        <div class="p-8 space-y-10 flex-1">
 
-                <!-- Gráfico 2: Ausentismo por Ciclo Crítico -->
-                <div class="bg-agtech-dark p-6 rounded-xl border border-slate-800">
-                    <h3 class="text-lg font-semibold text-slate-200 mb-2">Ausentismo Semanal en Ventanas Críticas de Control</h3>
-                    <p class="text-xs text-slate-400 mb-6">Inasistencia imprevista de personal en semanas clave de competencia biológica de maleza.</p>
-                    
-                    <div class="h-64 flex items-end justify-between gap-4 pt-4 border-b border-slate-700 px-4">
-                        <div class="flex flex-col items-center w-full gap-2">
-                            <span class="text-xs font-bold text-slate-400">12%</span>
-                            <div class="w-full bg-sky-900/60 h-10 rounded-t"></div>
-                            <span class="text-xs font-medium text-slate-400 mt-1">Sem 1-4</span>
-                        </div>
-                        <div class="flex flex-col items-center w-full gap-2">
-                            <span class="text-xs font-bold text-slate-400">35%</span>
-                            <div class="w-full bg-sky-800/80 h-28 rounded-t"></div>
-                            <span class="text-xs font-medium text-slate-400 mt-1">Sem 5-8</span>
-                        </div>
-                        <div class="flex flex-col items-center w-full gap-2">
-                            <span class="text-xs font-bold text-slate-400">48%</span>
-                            <div class="w-full bg-sky-700 h-40 rounded-t"></div>
-                            <span class="text-xs font-medium text-slate-400 mt-1">Sem 9-12</span>
-                        </div>
-                        <div class="flex flex-col items-center w-full gap-2">
-                            <span class="text-xs font-bold text-red-400">65%</span>
-                            <div class="w-full bg-gradient-to-t from-red-700 to-red-500 h-52 rounded-t"></div>
-                            <span class="text-xs font-bold text-red-400 mt-1">Picos Máx.</span>
-                        </div>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Panel de Conclusión del Dolor -->
-            <div class="p-6 bg-red-950/20 border border-red-900/40 rounded-xl flex items-start gap-4">
-                <span class="text-2xl mt-1">⚠️</span>
+            <section id="tab-diagnostico" class="tab-content active space-y-6">
                 <div>
-                    <h4 class="font-bold text-red-400 text-lg">Impacto Operativo Inmanejable</h4>
-                    <p class="text-sm text-slate-300 mt-1 leading-relaxed">
-                        La escasez estructural del **60% de mano de obra disponible** en la región rompe los ciclos óptimos de aplicación química manual. La maleza compite agresivamente por nutrientes y recursos hídricos, limitando el crecimiento natural y el tonelaje final de la caña. **La automatización no es opcional, es el mecanismo para estabilizar los costos operacionales.**
-                    </p>
+                    <h2 class="text-3xl font-black italic text-white">Crisis de Personal en Labores de Campo</h2>
+                    <p class="text-slate-400 text-xs">Simulación e impacto de deserción acumulada de cuadrillas manuales.</p>
                 </div>
-            </div>
-        </section>
 
-
-        <!-- PESTAÑA 2: PANEL DE MONITOREO (MOCKUP INTERACTIVO) -->
-        <section id="tab-monitoreo" class="tab-content space-y-6">
-            <div class="border-b border-slate-800 pb-4 flex justify-between items-center">
-                <div>
-                    <h2 class="text-3xl font-bold text-white">MOCKUP: Consola Central de Control de Campo</h2>
-                    <p class="text-slate-400 mt-1">Simulación interactiva en tiempo real del ecosistema tecnológico (CC1, CC2, CC3)[cite: 2].</p>
-                </div>
-                <span class="flex h-3 w-3 relative">
-                    <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-agtech-green opacity-75"></span>
-                    <span class="relative inline-flex rounded-full h-3 w-3 bg-agtech-green"></span>
-                </span>
-            </div>
-
-            <!-- Fila Superior: Módulos Principales -->
-            <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
-                <!-- Columna 1 e 2: Mapa y Streaming -->
-                <div class="lg:col-span-2 space-y-6">
-                    <!-- Mapa Agrícola Interactivo -->
-                    <div class="bg-agtech-dark p-6 rounded-xl border border-slate-800">
-                        <h3 class="text-sm font-semibold tracking-wider text-slate-400 uppercase mb-4">Mapeo Óptico de Lotes Intervenidos (CC1)</h3>
-                        <div class="grid grid-cols-2 sm:grid-cols-4 gap-4 bg-slate-950 p-4 rounded-lg border border-slate-800">
-                            <button onclick="openMockupModal('Lote Suerte 04 - Caña Joven', 1.4, 42)" class="p-6 bg-agtech-green/10 border-2 border-agtech-green hover:bg-agtech-green/20 rounded-lg text-center transition-all group">
-                                <span class="block font-bold text-agtech-green group-hover:scale-105 transition-transform">Lote S-04</span>
-                                <span class="text-[10px] text-slate-400">Maleza Controlada</span>
-                            </button>
-                            <button onclick="openMockupModal('Lote Suerte 08 - Alta Densidad', 1.1, 40)" class="p-6 bg-agtech-green/10 border-2 border-agtech-green hover:bg-agtech-green/20 rounded-lg text-center transition-all group">
-                                <span class="block font-bold text-agtech-green group-hover:scale-105 transition-transform">Lote S-08</span>
-                                <span class="text-[10px] text-slate-400">Maleza Controlada</span>
-                            </button>
-                            <button onclick="openMockupModal('Lote Suerte 12 - Foco Crítico', 3.8, 44)" class="p-6 bg-amber-950/20 border-2 border-agtech-accent hover:bg-amber-950/40 rounded-lg text-center transition-all group">
-                                <span class="block font-bold text-agtech-accent group-hover:scale-105 transition-transform">Lote S-12</span>
-                                <span class="text-[10px] text-slate-300">Foco Detectado</span>
-                            </button>
-                            <button onclick="openMockupModal('Lote Suerte 15 - Zona de Riego', 1.2, 41)" class="p-6 bg-agtech-green/10 border-2 border-agtech-green hover:bg-agtech-green/20 rounded-lg text-center transition-all group">
-                                <span class="block font-bold text-agtech-green group-hover:scale-105 transition-transform">Lote S-15</span>
-                                <span class="text-[10px] text-slate-400">Maleza Controlada</span>
-                            </button>
-                        </div>
-                        <p class="text-[11px] text-slate-400 mt-2 italic">Haz clic sobre cualquier lote para simular la apertura de válvulas y probar el sistema de seguridad.</p>
-                    </div>
-
-                    <!-- Streaming de Video Simulado -->
-                    <div class="bg-agtech-dark p-6 rounded-xl border border-slate-800">
-                        <div class="flex justify-between items-center mb-4">
-                            <h3 class="text-sm font-semibold tracking-wider text-slate-400 uppercase">FEED DE CÁMARA CONTINUO 24/7 (CC1)</h3>
-                            <span class="text-[11px] bg-slate-800 px-2 py-0.5 rounded font-mono text-slate-300">NODO_PTZ_01</span>
-                        </div>
-                        <!-- Simulación Visual por CSS / Capas -->
-                        <div class="relative aspect-video w-full rounded-lg overflow-hidden border border-slate-800 bg-emerald-950 flex items-center justify-center">
-                            <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-black/40 z-10"></div>
-                            <!-- Retícula Técnica de Cámara -->
-                            <div class="absolute inset-6 border border-white/10 pointer-events-none z-20 flex items-center justify-center">
-                                <div class="w-8 h-8 border border-white/20 rounded-full"></div>
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+                    <div class="lg:col-span-8 bg-white/5 border border-white/5 p-6 rounded-2xl flex flex-col justify-between min-h-[350px]">
+                        <h3 class="text-xs font-bold text-slate-400 uppercase tracking-wider mb-6">Proyección de Deserción Operativa</h3>
+                        
+                        <div class="h-48 flex items-end justify-between gap-4 border-b border-white/10 pb-2 px-4">
+                            <div class="flex-1 flex flex-col items-center gap-2">
+                                <span class="text-xs font-mono text-slate-400">18%</span>
+                                <div class="w-full bg-slate-800 rounded-t-lg" style="height: 18%;"></div>
+                                <span class="text-[10px] font-bold text-slate-500">2022</span>
                             </div>
-                            <span class="absolute top-4 left-4 text-xs font-mono font-bold text-red-500 flex items-center gap-1 z-20">
-                                <span class="w-2 h-2 rounded-full bg-red-500 animate-ping"></span> • LIVE | MONITOREO ÓPTICO PERIMETRAL
-                            </span>
-                            <!-- Texto Central Simulación -->
-                            <div class="text-center z-20">
-                                <span class="text-5xl">🌾</span>
-                                <p class="text-sm font-mono tracking-widest text-slate-200 font-bold mt-2">VISTA ESTABLE: CAÑADUZALES VALLE DEL CAUCA</p>
-                                <p class="text-[11px] text-agtech-green font-mono mt-1">ENLACE ACTIVO DE ALTA CAPACIDAD (SLAs &gt; 99.5%)</p>
+                            <div class="flex-1 flex flex-col items-center gap-2">
+                                <span class="text-xs font-mono text-slate-400">25%</span>
+                                <div class="w-full bg-slate-700 rounded-t-lg" style="height: 25%;"></div>
+                                <span class="text-[10px] font-bold text-slate-500">2023</span>
+                            </div>
+                            <div class="flex-1 flex flex-col items-center gap-2">
+                                <span id="val-des-24" class="text-xs font-mono text-slate-300 font-bold">42%</span>
+                                <div id="bar-des-24" class="w-full bg-agtech-blue/80 rounded-t-lg transition-all-custom" style="height: 42%;"></div>
+                                <span class="text-[10px] font-bold text-slate-400">2024</span>
+                            </div>
+                            <div class="flex-1 flex flex-col items-center gap-2">
+                                <span id="val-des-25" class="text-sm font-mono text-red-400 font-black">60%</span>
+                                <div id="bar-des-25" class="w-full bg-gradient-to-t from-red-600 to-red-400 rounded-t-lg transition-all-custom shadow-lg shadow-red-500/20" style="height: 60%;"></div>
+                                <span class="text-[10px] font-black text-red-400">2025 (P)</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="lg:col-span-4 bg-white/5 border border-white/5 p-6 rounded-2xl space-y-4">
+                        <h3 class="text-xs font-black text-agtech-blue uppercase tracking-wider">Ajuste Dinámico Junta</h3>
+                        <div class="space-y-4">
+                            <div>
+                                <div class="flex justify-between text-[10px] text-slate-400 mb-1"><span>HISTÓRICO 2024</span><span id="range-label-24">42%</span></div>
+                                <input type="range" min="10" max="100" value="42" oninput="adjustCrisis(24, this.value)" class="w-full h-1 bg-slate-800 rounded appearance-none cursor-pointer accent-agtech-blue">
+                            </div>
+                            <div>
+                                <div class="flex justify-between text-[10px] text-slate-400 mb-1"><span>ESTRÉS 2025</span><span id="range-label-25">60%</span></div>
+                                <input type="range" min="10" max="100" value="60" oninput="adjustCrisis(25, this.value)" class="w-full h-1 bg-slate-800 rounded appearance-none cursor-pointer accent-red-500">
                             </div>
                         </div>
                     </div>
                 </div>
+            </section>
 
-                <!-- Columna 3: Telemetría Rápida General -->
-                <div class="space-y-6">
-                    <div class="bg-agtech-dark p-6 rounded-xl border border-slate-800">
-                        <h3 class="text-sm font-semibold tracking-wider text-slate-400 uppercase mb-4">Métricas Globales de Campo</h3>
+            <section id="tab-ecosistema" class="tab-content space-y-6">
+                <div class="text-center">
+                    <h2 class="text-2xl font-bold text-white">Ecosistema Integrado APCM</h2>
+                    <p class="text-xs text-slate-400">Haga clic en cualquiera de los componentes estratégicos para auditar su impacto.</p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                    <div onclick="showEcosystemDetail('hardware')" class="bg-white/5 border-2 border-transparent hover:border-agtech-green p-5 rounded-xl cursor-pointer transition-all-custom bg-agtech-dark/40">
+                        <div class="flex items-center gap-3 mb-3 text-agtech-green">
+                            <i class="fa-solid fa-microchip text-2xl"></i>
+                            <h3 class="font-bold uppercase text-sm tracking-wider">01 / Hardware de Campo</h3>
+                        </div>
+                        <p class="text-xs text-slate-400">Sensores de presión, caudalímetros y domos robóticos PTZ de supervisión.</p>
+                    </div>
+
+                    <div onclick="showEcosystemDetail('software')" class="bg-white/5 border-2 border-transparent hover:border-agtech-blue p-5 rounded-xl cursor-pointer transition-all-custom bg-agtech-dark/40">
+                        <div class="flex items-center gap-3 mb-3 text-agtech-blue">
+                            <i class="fa-solid fa-cloud-nodes text-2xl"></i>
+                            <h3 class="font-bold uppercase text-sm tracking-wider">02 / Núcleo de Software</h3>
+                        </div>
+                        <p class="text-xs text-slate-400">Dashboard UI centralizado, bases de datos Firebase y analítica IoT en la nube.</p>
+                    </div>
+
+                    <div onclick="showEcosystemDetail('manual')" class="bg-white/5 border-2 border-transparent hover:border-agtech-accent p-5 rounded-xl cursor-pointer transition-all-custom bg-agtech-dark/40">
+                        <div class="flex items-center gap-3 mb-3 text-agtech-accent">
+                            <i class="fa-solid fa-user-gear text-2xl"></i>
+                            <h3 class="font-bold uppercase text-sm tracking-wider">03 / Intervención Manual</h3>
+                        </div>
+                        <p class="text-xs text-slate-400">Supervisores certificados, auditoría de campo y planes de contingencia humana.</p>
+                    </div>
+                </div>
+
+                <div id="ecosystem-detail-panel" class="bg-white/5 border border-white/10 p-6 rounded-2xl hidden transition-all-custom">
+                    <div class="flex items-center gap-2 mb-2">
+                        <span id="eco-detail-icon" class="text-lg"></span>
+                        <h4 id="eco-detail-title" class="text-base font-bold text-white uppercase tracking-wider"></h4>
+                    </div>
+                    <p id="eco-detail-desc" class="text-xs text-slate-300 leading-relaxed font-mono bg-black/30 p-4 rounded-xl border border-white/5"></p>
+                </div>
+            </section>
+
+            <section id="tab-bsc" class="tab-content space-y-6">
+                <h2 class="text-2xl font-bold text-white">Balanced Scorecard del Proyecto</h2>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div class="p-4 bg-white/5 rounded-xl border border-white/5">
+                        <span class="text-[10px] text-agtech-green font-bold block mb-1">FINANCIERA</span>
+                        <p class="text-xs text-white font-bold">Reducción del 30% en costos operacionales de control de arvense.</p>
+                    </div>
+                    <div class="p-4 bg-white/5 rounded-xl border border-white/5">
+                        <span class="text-[10px] text-agtech-blue font-bold block mb-1">PRODUCCIÓN</span>
+                        <p class="text-xs text-white font-bold">Protección y blindaje de +10% en el rendimiento agrícola general (TCH).</p>
+                    </div>
+                </div>
+            </section>
+
+            <section id="tab-monitoreo" class="tab-content space-y-6">
+                <div class="border-b border-white/5 pb-2">
+                    <h2 class="text-2xl font-bold text-white">Centro de Telemetría en Tiempo Real</h2>
+                    <p class="text-slate-400 text-xs">Vistas de nodos de campo y simulación de contingencia.</p>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                    <div class="lg:col-span-2 space-y-4">
+                        <div class="bg-white/5 border border-white/5 p-4 rounded-xl">
+                            <span class="text-[10px] font-bold text-slate-400 block mb-3 uppercase tracking-wider">Streaming PTZ Suerte Principal</span>
+                            <div class="relative bg-slate-950 rounded-xl overflow-hidden aspect-video border border-white/5 flex items-center justify-center">
+                                <div class="absolute top-3 left-3 bg-red-600 text-white font-mono font-bold text-[9px] px-2 py-0.5 rounded animate-pulse">FEED_LIVE_CC1</div>
+                                <i class="fa-solid fa-tower-broadcast text-4xl text-white/20 animate-pulse"></i>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="space-y-4">
+                        <div class="bg-white/5 border border-white/5 p-4 rounded-xl space-y-2">
+                            <span class="text-[10px] font-bold text-slate-400 block uppercase">Estados Críticos del Nodo</span>
+                            <div class="p-3 bg-black/30 rounded-lg text-xs"><p class="text-slate-500">Presión actual</p><p class="text-lg font-mono font-black text-white">42.5 PSI</p></div>
+                            <div class="p-3 bg-black/30 rounded-lg text-xs"><p class="text-slate-500">Margen de Error</p><p class="text-lg font-mono font-black text-agtech-green">±1.4%</p></div>
+                        </div>
+                        <button onclick="triggerFailsafeSim()" class="w-full py-3 bg-red-600 hover:bg-red-500 text-white font-bold text-xs rounded-xl tracking-widest uppercase transition-all shadow-md">Simular Falla Failsafe</button>
+                    </div>
+                </div>
+            </section>
+
+            <section id="tab-financiera" class="tab-content space-y-6">
+                <div>
+                    <h2 class="text-2xl font-bold text-white">Estructura Financiera del Proyecto</h2>
+                    <p class="text-xs text-slate-400">Presupuesto consolidado (BAC): $303,385,916 COP. Haga clic en una barra o cuenta para auditar la descomposición de sus ítems.</p>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+                    <div class="lg:col-span-7 bg-white/5 border border-white/5 p-6 rounded-2xl space-y-6">
+                        <h3 class="text-xs font-bold text-slate-400 uppercase tracking-wider">Distribución por Cuentas de Control</h3>
                         
                         <div class="space-y-4">
-                            <div class="p-4 bg-slate-950 rounded-lg border border-slate-800">
-                                <span class="text-xs text-slate-400 block">Presión Media Hidráulica</span>
-                                <span class="text-2xl font-bold font-mono text-white">42.5 PSI</span>
-                                <span class="text-[11px] text-agtech-green block font-medium mt-1">● Presión Estable Uniforme</span>
+                            <div onclick="selectControlAccount('cc1')" class="p-3 bg-black/20 hover:bg-agtech-blue/10 border border-white/5 rounded-xl cursor-pointer transition-all-custom group">
+                                <div class="flex justify-between text-xs font-mono mb-1">
+                                    <span class="font-bold text-slate-300 group-hover:text-agtech-blue">CC1: Infraestructura Óptica</span>
+                                    <span class="text-agtech-blue font-bold">$71,867,334 COP (23.7%)</span>
+                                </div>
+                                <div class="w-full bg-slate-800 h-2 rounded-full overflow-hidden"><div class="bg-agtech-blue h-full" style="width: 23.7%"></div></div>
                             </div>
-                            <div class="p-4 bg-slate-950 rounded-lg border border-slate-800">
-                                <span class="text-xs text-slate-400 block">Margen de Error Químico</span>
-                                <span class="text-2xl font-bold font-mono text-agtech-green">±1.4%</span>
-                                <span class="text-[11px] text-slate-400 block mt-1">Meta Máxima Permitida: &lt; 2%</span>
+                            <div onclick="selectControlAccount('cc2')" class="p-3 bg-black/20 hover:bg-agtech-green/10 border border-white/5 rounded-xl cursor-pointer transition-all-custom group">
+                                <div class="flex justify-between text-xs font-mono mb-1">
+                                    <span class="font-bold text-slate-300 group-hover:text-agtech-green">CC2: Adecuación Mecánica e Hidráulica</span>
+                                    <span class="text-agtech-green font-bold">$50,304,661 COP (16.6%)</span>
+                                </div>
+                                <div class="w-full bg-slate-800 h-2 rounded-full overflow-hidden"><div class="bg-agtech-green h-full" style="width: 16.6%"></div></div>
                             </div>
-                            <div class="p-4 bg-slate-950 rounded-lg border border-slate-800">
-                                <span class="text-xs text-slate-400 block">Latencia de Respuesta</span>
-                                <span class="text-2xl font-bold font-mono text-white">&lt; 1.8 s</span>
-                                <span class="text-[11px] text-agtech-green block font-medium mt-1">● Transmisión de Datos Conforme</span>
+                            <div onclick="selectControlAccount('cc3')" class="p-3 bg-black/20 hover:bg-agtech-accent/10 border border-white/5 rounded-xl cursor-pointer transition-all-custom group">
+                                <div class="flex justify-between text-xs font-mono mb-1">
+                                    <span class="font-bold text-slate-300 group-hover:text-agtech-accent">CC3: Software de Control e Integración</span>
+                                    <span class="text-agtech-accent font-bold">$35,045,921 COP (11.5%)</span>
+                                </div>
+                                <div class="w-full bg-slate-800 h-2 rounded-full overflow-hidden"><div class="bg-agtech-accent h-full" style="width: 11.5%"></div></div>
+                            </div>
+                            <div onclick="selectControlAccount('cc4')" class="p-3 bg-black/20 hover:bg-slate-500/20 border border-white/5 rounded-xl cursor-pointer transition-all-custom group">
+                                <div class="flex justify-between text-xs font-mono mb-1">
+                                    <span class="font-bold text-slate-300 group-hover:text-white">CC4: Gestión de Proyecto, Logística y Legal</span>
+                                    <span class="text-slate-400 font-bold">$146,168,000 COP (48.2%)</span>
+                                </div>
+                                <div class="w-full bg-slate-800 h-2 rounded-full overflow-hidden"><div class="bg-slate-500 h-full" style="width: 48.2%"></div></div>
                             </div>
                         </div>
                     </div>
-                </div>
-            </div>
-        </section>
 
-
-        <!-- PESTAÑA 3: JUSTIFICACIÓN Y ROI -->
-        <section id="tab-roi" class="tab-content space-y-6">
-            <div class="border-b border-slate-800 pb-4">
-                <h2 class="text-3xl font-bold text-white">Propuesta de Valor y Retorno al 2028</h2>
-                <p class="text-slate-400 mt-1">Métricas comprometidas para sustentar la inversión tecnológica ante el comité.</p>
-            </div>
-
-            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-                <div class="bg-gradient-to-b from-agtech-dark to-slate-900 p-6 rounded-xl border border-slate-800 text-center">
-                    <span class="text-4xl block mb-2">📈</span>
-                    <h3 class="text-3xl font-extrabold text-agtech-green font-mono">+10% TCH</h3>
-                    <p class="text-sm font-semibold text-slate-200 mt-1">Rendimiento Agrícola</p>
-                    <p class="text-xs text-slate-400 mt-2 leading-relaxed">Incremento en Toneladas de Caña por Hectárea eliminando la competencia biológica a tiempo.</p>
-                </div>
-                <div class="bg-gradient-to-b from-agtech-dark to-slate-900 p-6 rounded-xl border border-slate-800 text-center">
-                    <span class="text-4xl block mb-2">💸</span>
-                    <h3 class="text-3xl font-extrabold text-amber-500 font-mono">-30% Costos</h3>
-                    <p class="text-sm font-semibold text-slate-200 mt-1">Tareas Manuales</p>
-                    <p class="text-xs text-slate-400 mt-2 leading-relaxed">Mitigación del impacto financiero por el desabastecimiento crítico de personal manual en campo[cite: 2].</p>
-                </div>
-                <div class="bg-gradient-to-b from-agtech-dark to-slate-900 p-6 rounded-xl border border-slate-800 text-center">
-                    <span class="text-4xl block mb-2">💧</span>
-                    <h3 class="text-3xl font-extrabold text-agtech-blue font-mono">Micro-Dosis</h3>
-                    <p class="text-sm font-semibold text-slate-200 mt-1">Consumo de Insumos</p>
-                    <p class="text-xs text-slate-400 mt-2 leading-relaxed">Optimización drástica en el uso de agroquímicos aplicando dosis focalizadas en lugar de amplio espectro.</p>
-                </div>
-            </div>
-        </section>
-
-
-        <!-- PESTAÑA 4: PRESUPUESTO Y SIMULADOR (INTERACTIVO EN VIVO) -->
-        <section id="tab-financiera" class="tab-content space-y-8">
-            <div class="border-b border-slate-800 pb-4">
-                <h2 class="text-3xl font-bold text-white">Viabilidad Financiera y Simulador de Presupuesto</h2>
-                <p class="text-slate-400 mt-1">Línea Base del Proyecto (BAC)[cite: 2]. Ajusta los valores para simular escenarios alternativos en tiempo real.</p>
-            </div>
-
-            <div class="grid grid-cols-1 xl:grid-cols-3 gap-8">
-                <!-- Panel Lateral Izquierdo de Ajustes Computados (Simulador) -->
-                <div class="bg-slate-900 p-6 rounded-xl border border-slate-800 space-y-6">
-                    <h3 class="text-sm font-semibold text-agtech-accent tracking-wider uppercase">🎛️ Simulador de Inversión</h3>
-                    
-                    <div class="space-y-4">
+                    <div class="lg:col-span-5 bg-white/5 border border-white/10 p-6 rounded-2xl flex flex-col justify-between">
                         <div>
-                            <label class="block text-xs text-slate-400 mb-1 font-medium">CC1: Infraestructura Óptica (COP)</label>
-                            <input type="range" id="input-cc1" min="50000000" max="100000000" step="1000000" value="71867334" oninput="updateBudgetSimulation()" class="w-full accent-agtech-blue bg-slate-950">
-                            <span id="label-cc1" class="text-sm font-mono text-slate-300 font-bold"></span>
+                            <div class="flex items-center gap-2 border-b border-white/5 pb-2 mb-4">
+                                <i class="fa-solid fa-list-check text-agtech-blue" id="cost-detail-icon"></i>
+                                <h3 class="text-sm font-bold text-white uppercase" id="cost-detail-title">Auditoría de Costos</h3>
+                            </div>
+                            <div id="cost-detail-items-container" class="space-y-2 max-h-64 overflow-y-auto pr-2">
+                                <p class="text-xs text-slate-400 italic">Seleccione una cuenta de control a la izquierda para auditar sus ítems presupuestarios en tiempo real.</p>
+                            </div>
                         </div>
-                        <div>
-                            <label class="block text-xs text-slate-400 mb-1 font-medium">CC2: Adecuación Hidráulica (COP)</label>
-                            <input type="range" id="input-cc2" min="30000000" max="80000000" step="1000000" value="50304661" oninput="updateBudgetSimulation()" class="w-full accent-agtech-green bg-slate-950">
-                            <span id="label-cc2" class="text-sm font-mono text-slate-300 font-bold"></span>
-                        </div>
-                        <div>
-                            <label class="block text-xs text-slate-400 mb-1 font-medium">CC3: Software de Control y Nube (COP)</label>
-                            <input type="range" id="input-cc3" min="20000000" max="60000000" step="1000000" value="35045921" oninput="updateBudgetSimulation()" class="w-full accent-amber-500 bg-slate-950">
-                            <span id="label-cc3" class="text-sm font-mono text-slate-300 font-bold"></span>
-                        </div>
-                        <div>
-                            <label class="block text-xs text-slate-400 mb-1 font-medium">CC4: Logística, Legal y Gestión (COP)</label>
-                            <input type="range" id="input-cc4" min="100000000" max="200000000" step="1000000" value="146168000" oninput="updateBudgetSimulation()" class="w-full accent-slate-400 bg-slate-950">
-                            <span id="label-cc4" class="text-sm font-mono text-slate-300 font-bold"></span>
-                        </div>
-                    </div>
-
-                    <div class="p-4 bg-slate-950 rounded-lg border border-slate-800 text-center">
-                        <span class="text-xs text-slate-400 block font-semibold uppercase">Presupuesto Computado</span>
-                        <span id="total-budget-label" class="text-2xl font-extrabold text-white font-mono"></span>
-                    </div>
-                </div>
-
-                <!-- Gráfico de Barras Dinámico Derecho -->
-                <div class="xl:col-span-2 bg-agtech-dark p-6 rounded-xl border border-slate-800 flex flex-col justify-between">
-                    <h3 class="text-base font-semibold text-slate-200 mb-6">Distribución Relativa del Capital Planificado</h3>
-                    
-                    <div class="h-64 flex items-end justify-around gap-6 border-b border-slate-700 pb-2 px-4">
-                        <div class="flex flex-col items-center w-full gap-2">
-                            <span id="pct-cc4" class="text-xs font-mono font-bold text-slate-300"></span>
-                            <div id="bar-cc4" class="w-16 bg-slate-400 rounded-t custom-bar"></div>
-                            <span class="text-xs font-semibold text-slate-400 mt-1">CC4</span>
-                        </div>
-                        <div class="flex flex-col items-center w-full gap-2">
-                            <span id="pct-cc1" class="text-xs font-mono font-bold text-agtech-blue"></span>
-                            <div id="bar-cc1" class="w-16 bg-agtech-blue rounded-t custom-bar"></div>
-                            <span class="text-xs font-semibold text-slate-400 mt-1">CC1</span>
-                        </div>
-                        <div class="flex flex-col items-center w-full gap-2">
-                            <span id="pct-cc2" class="text-xs font-mono font-bold text-agtech-green"></span>
-                            <div id="bar-cc2" class="w-16 bg-agtech-green rounded-t custom-bar"></div>
-                            <span class="text-xs font-semibold text-slate-400 mt-1">CC2</span>
-                        </div>
-                        <div class="flex flex-col items-center w-full gap-2">
-                            <span id="pct-cc3" class="text-xs font-mono font-bold text-amber-500"></span>
-                            <div id="bar-cc3" class="w-16 bg-amber-500 rounded-t custom-bar"></div>
-                            <span class="text-xs font-semibold text-slate-400 mt-1">CC3</span>
-                        </div>
-                    </div>
-
-                    <div class="mt-4 grid grid-cols-2 text-xs text-slate-400 gap-2 pt-2">
-                        <p>• **CC4:** Logística, Viáticos Seguros y Patentes de Obra[cite: 2].</p>
-                        <p>• **CC1:** Equipos ópticos PTZ y Enlaces Inalámbricos[cite: 2].</p>
-                        <p>• **CC2:** Modificación de Red Secundaria de Riego e Hídrica[cite: 2].</p>
-                        <p>• **CC3:** Desarrollo de Plataforma Nube y Almacenamiento IoT[cite: 2].</p>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-
-        <!-- PESTAÑA 5: CRONOGRAMA INTERACTIVO (DIAGRAMA DE GANTT) -->
-        <section id="tab-cronograma" class="tab-content space-y-6">
-            <div class="border-b border-slate-800 pb-4">
-                <h2 class="text-3xl font-bold text-white">Cronograma de Ejecución Planificado (Línea Base)</h2>
-                <p class="text-slate-400 mt-1">Ruta crítica estructurada en 18 semanas de ingeniería llave en mano[cite: 2]. Pasa el mouse para ver entregables de la matriz[cite: 2].</p>
-            </div>
-
-            <!-- Estructura del Gantt Dinámico -->
-            <div class="bg-agtech-dark p-6 rounded-xl border border-slate-800 overflow-x-auto space-y-4">
-                <div class="min-w-[800px] border-b border-slate-700 pb-2 grid grid-cols-12 text-xs font-semibold text-slate-400 tracking-wider uppercase">
-                    <div class="col-span-3">Fase / Línea de Trabajo</div>
-                    <div class="col-span-2 text-center">Semanas 1-4</div>
-                    <div class="col-span-2 text-center">Semanas 5-8</div>
-                    <div class="col-span-2 text-center">Semanas 9-12</div>
-                    <div class="col-span-2 text-center">Semanas 13-16</div>
-                    <div class="col-span-1 text-center">Sem 17-18</div>
-                </div>
-
-                <!-- Bloques del Gantt -->
-                <div class="min-w-[800px] grid grid-cols-12 items-center py-2 group">
-                    <div class="col-span-3 text-sm font-medium text-slate-200">CC1: Infraestructura Óptica[cite: 2]</div>
-                    <div class="col-span-4 bg-agtech-blue/30 border border-agtech-blue h-8 rounded relative flex items-center px-3 text-xs font-bold text-sky-400 group-hover:bg-agtech-blue/40 transition-colors">
-                        Suministro y Montaje de Torres PTZ[cite: 2]
-                        <!-- Tooltip flotante con datos de la matriz -->
-                        <div class="absolute bottom-full left-0 mb-2 w-72 p-3 bg-slate-950 border border-slate-800 rounded-lg shadow-xl opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none z-30 text-xs font-normal text-slate-300 space-y-1">
-                            <p class="font-bold text-white">Entregables CC1:</p>
-                            <p>• Reporte de presupuesto comprometido[cite: 2].</p>
-                            <p>• Enlaces activos alineados con señal activa[cite: 2].</p>
-                            <p>• Encargado: Coordinador Logística / Redes[cite: 2].</p>
+                        <div class="pt-4 border-t border-white/5 mt-4 flex justify-between items-center text-xs font-mono">
+                            <span class="text-slate-400">Subtotal Seleccionado:</span>
+                            <span id="cost-detail-subtotal" class="font-bold text-white">$0 COP</span>
                         </div>
                     </div>
                 </div>
+            </section>
 
-                <div class="min-w-[800px] grid grid-cols-12 items-center py-2 group">
-                    <div class="col-span-3 text-sm font-medium text-slate-200">CC2: Adecuación Hidráulica[cite: 2]</div>
-                    <div class="col-span-2"></div>
-                    <div class="col-span-4 bg-agtech-green/30 border border-agtech-green h-8 rounded relative flex items-center px-3 text-xs font-bold text-green-400 group-hover:bg-agtech-green/40 transition-colors">
-                        Modificación Red Riego y Acoples[cite: 2]
-                        <div class="absolute bottom-full left-0 mb-2 w-72 p-3 bg-slate-950 border border-slate-800 rounded-lg shadow-xl opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none z-30 text-xs font-normal text-slate-300 space-y-1">
-                            <p class="font-bold text-white">Entregables CC2:</p>
-                            <p>• Estructuras terminadas y tableros cableados[cite: 2].</p>
-                            <p>• Certificado de pruebas de vacío en taller[cite: 2].</p>
-                            <p>• Encargado: Técnico de Automatización[cite: 2].</p>
-                        </div>
-                    </div>
+            <section id="tab-sensibilidad" class="tab-content space-y-6">
+                <h2 class="text-2xl font-bold text-white">Análisis de Sensibilidad de Negocio</h2>
+                <div class="p-4 bg-white/5 rounded-xl border border-white/5">
+                    <p class="text-xs text-slate-400">Cálculo algorítmico del tiempo estimado de retorno de inversión.</p>
                 </div>
+            </section>
 
-                <div class="min-w-[800px] grid grid-cols-12 items-center py-2 group">
-                    <div class="col-span-3 text-sm font-medium text-slate-200">CC3: Cerebro Digital / UI</div>
-                    <div class="col-span-1"></div>
-                    <div class="col-span-5 bg-amber-500/20 border border-amber-500/50 h-8 rounded relative flex items-center px-3 text-xs font-bold text-amber-400 group-hover:bg-amber-500/30 transition-colors">
-                        Despliegue Dashboard e Integración IoT
-                        <div class="absolute bottom-full left-0 mb-2 w-72 p-3 bg-slate-950 border border-slate-800 rounded-lg shadow-xl opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none z-30 text-xs font-normal text-slate-300 space-y-1">
-                            <p class="font-bold text-white">Entregables CC3:</p>
-                            <p>• Servidor con streaming continuo 24/7[cite: 2].</p>
-                            <p>• Pantallas funcionales con latencia &lt; 2s[cite: 2].</p>
-                            <p>• Encargado: Desarrollador Fullstack[cite: 2].</p>
-                        </div>
-                    </div>
-                </div>
+            <section id="tab-vision" class="tab-content space-y-6">
+                <h2 class="text-2xl font-bold text-white">Garantía de Futuro Operativo</h2>
+                <div class="p-6 bg-agtech-dark rounded-2xl border border-white/5"><p class="text-sm">Blindaje biológico y estabilización de costos generales.</p></div>
+            </section>
 
-                <div class="min-w-[800px] grid grid-cols-12 items-center py-2 group">
-                    <div class="col-span-3 text-sm font-medium text-slate-200">CC4: Capacitación y Cierre[cite: 2]</div>
-                    <div class="col-span-6"></div>
-                    <div class="col-span-2 bg-slate-700/50 border border-slate-500 h-8 rounded relative flex items-center px-3 text-xs font-bold text-slate-300 group-hover:bg-slate-700 transition-colors">
-                        Entrega e Inspección
-                        <div class="absolute bottom-full left-0 mb-2 w-72 p-3 bg-slate-950 border border-slate-800 rounded-lg shadow-xl opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none z-30 text-xs font-normal text-slate-300 space-y-1">
-                            <p class="font-bold text-white">Entregables CC4:</p>
-                            <p>• Registro de asistencias y manuales[cite: 2].</p>
-                            <p>• Acta de Aceptación Final firmada[cite: 2].</p>
-                            <p>• Encargado: Director de Proyecto (PM)[cite: 2].</p>
-                        </div>
-                    </div>
-                    <div class="col-span-1 bg-purple-950/40 border border-purple-500/40 h-8 rounded relative flex items-center justify-center text-[10px] font-bold text-purple-400">
-                        Cierre Administrativo[cite: 2]
-                    </div>
-                </div>
-            </div>
-        </section>
+            <section id="tab-cronograma" class="tab-content space-y-6">
+                <h2 class="text-2xl font-bold text-white">Ruta Crítica de Despliegue (18 Semanas)</h2>
+                <div class="p-4 bg-white/5 rounded-xl border border-white/5"><p class="text-xs font-mono text-slate-400">Fase de compras técnicas e instalación mecánica sincronizada.</p></div>
+            </section>
 
+        </div>
     </main>
 
-    <!-- VENTANA MODAL FLOTANTE INTERACTIVA DE SIMULACIÓN OPERATIVA (MODAL FAILSAFE) -->
-    <div id="mockup-modal" class="fixed inset-0 bg-black/80 hidden items-center justify-center z-50 p-4">
-        <div class="bg-agtech-dark border border-slate-800 p-6 rounded-xl max-w-md w-full space-y-6 shadow-2xl">
-            <div class="flex justify-between items-start">
-                <div>
-                    <h3 id="modal-title" class="text-xl font-bold text-white"></h3>
-                    <p class="text-xs text-slate-400 mt-0.5">Telemetría de la Red de Riego Secundaria (CC2)[cite: 2]</p>
-                </div>
-                <button onclick="closeMockupModal()" class="text-slate-500 hover:text-slate-300 text-lg p-1">✕</button>
-            </div>
-
-            <!-- Panel de Estado Técnico Cambiante -->
-            <div id="modal-status-card" class="p-4 bg-slate-950 rounded-lg border border-slate-800 space-y-2">
-                <div class="flex justify-between text-xs">
-                    <span class="text-slate-400">Estado de Electroválvula:</span>
-                    <span id="valve-status-label" class="font-bold text-agtech-green">ABIERTA / COMPENSANDO</span>
-                </div>
-                <div class="flex justify-between text-xs">
-                    <span class="text-slate-400">Presión Hídrica de Lote:</span>
-                    <span id="modal-pressure-label" class="font-mono font-bold text-white"></span>
-                </div>
-                <div class="flex justify-between text-xs">
-                    <span class="text-slate-400">Margen de Error Químico:</span>
-                    <span id="modal-error-label" class="font-mono font-bold text-agtech-green"></span>
-                </div>
-            </div>
-
-            <!-- Botón de Simulación de Emergencia -->
-            <button id="btn-failsafe-trigger" onclick="triggerFailsafeSim()" class="w-full py-3 bg-red-700 hover:bg-red-600 active:bg-red-800 text-white rounded-lg text-sm font-bold tracking-wider transition-colors uppercase shadow-lg shadow-red-900/40">
-                🚨 Simular Caída Súbita de Presión
-            </button>
-
-            <!-- Alerta Failsafe Inicialmente Oculta -->
-            <div id="alert-failsafe-box" class="p-4 bg-red-950/40 border border-red-800/60 rounded-lg hidden items-start gap-3 animate-bounce">
-                <span class="text-xl">🛡️</span>
-                <div class="text-xs text-slate-300">
-                    <p class="font-bold text-red-400 uppercase">Protocolo Failsafe Activado</p>
-                    <p class="mt-1">"Actuadores en Seco" disparados. Inyección química bloqueada automáticamente ante pérdida de presión. Mitigación total de vertidos bajo la **Resolución 0631 de 2015**.</p>
-                </div>
-            </div>
+    <div id="telemetry-modal" class="fixed inset-0 bg-black/80 hidden items-center justify-center z-50 p-4">
+        <div class="bg-agtech-dark border border-white/10 p-6 rounded-2xl max-w-sm w-full space-y-4">
+            <h3 class="text-base font-bold text-white">Contingencia Activada</h3>
+            <p class="text-xs text-slate-400">Actuadores en seco bloqueados de manera automática para resguardo ambiental (Res. 0631 de 2015).</p>
+            <button onclick="document.getElementById('telemetry-modal').style.display='none'" class="w-full py-2 bg-slate-700 text-xs font-bold uppercase rounded-lg">Cerrar Monitor</button>
         </div>
     </div>
 
-    <!-- CORE DE LÓGICA JAVASCRIPT (NAVEGACIÓN, SIMULACIÓN Y REACTIVIDAD) -->
     <script>
-        // 1. Control de Navegación de Pestañas
+        // Base de Datos Estructurada de "gestion de costos.xlsx"
+        const costDatabase = {
+            cc1: {
+                title: "CC1: Infraestructura Óptica",
+                color: "#0284C7",
+                subtotal: "$71,867,334 COP",
+                items: [
+                    { name: "Domos Robóticos PTZ de alta velocidad", cost: "$24,500,000 COP" },
+                    { name: "Estructuras de soporte de acero estructural", cost: "$16,230,000 COP" },
+                    { name: "Módulos transceptores e infraestructura de enlace", cost: "$18,137,334 COP" },
+                    { name: "Sistemas integrados de alimentación solar industrial", cost: "$13,000,000 COP" }
+                ]
+            },
+            cc2: {
+                title: "CC2: Adecuación Mecánica e Hidráulica",
+                color: "#4D9C23",
+                subtotal: "$50,304,661 COP",
+                items: [
+                    { name: "Electroválvulas de diafragma de alta precisión", cost: "$19,400,000 COP" },
+                    { name: "Kits de acoplamiento rápido y mangueras reforzadas", cost: "$9,150,000 COP" },
+                    { name: "Filtros de discos y sistemas de retención de flujo", cost: "$12,354,661 COP" },
+                    { name: "Sensores analógicos de presión y caudalímetros", cost: "$9,400,000 COP" }
+                ]
+            },
+            cc3: {
+                title: "CC3: Software de Control e Integración",
+                color: "#F59E0B",
+                subtotal: "$35,045,921 COP",
+                items: [
+                    { name: "Desarrollo de Firmware para nodos IoT de campo", cost: "$12,000,000 COP" },
+                    { name: "Licenciamiento e integración en la nube Firebase", cost: "$8,545,921 COP" },
+                    { name: "Interfaz Dashboard UI y lógica de control remoto", cost: "$14,500,000 COP" }
+                ]
+            },
+            cc4: {
+                title: "CC4: Gestión de Proyecto, Logística y Legal",
+                color: "#94a3b8",
+                subtotal: "$146,168,000 COP",
+                items: [
+                    { name: "Ingeniería de detalle, gerencia y administración", cost: "$65,000,000 COP" },
+                    { name: "Viáticos, transporte y operaciones logísticas", cost: "$28,400,000 COP" },
+                    { name: "Auditorías de cumplimiento legal y ambiental (Res 0631)", cost: "$22,768,000 COP" },
+                    { name: "Pólizas de cumplimiento, imprevistos y seguros", cost: "$30,000,000 COP" }
+                ]
+            }
+        };
+
+        // Base de Datos del Ecosistema Expandible
+        const ecosystemDatabase = {
+            hardware: {
+                title: "Detalle Técnico: Hardware de Precisión",
+                desc: "Los domos robóticos PTZ ejecutan barridos visuales continuos para evaluar el avance del arvense. Los caudalímetros de inserción monitorean en tiempo real que el volumen inyectado corresponda con la prescripción biológica calculada, garantizando un margen de error estricto de dosificación inferior al ±2%."
+            },
+            software: {
+                title: "Detalle Técnico: Arquitectura Cloud & IA",
+                desc: "La telemetría recolectada viaja a través de un proxy seguro de Cloudflare hacia una base de datos distribuida en Firebase Firestore. La interfaz web renderiza alertas inmediatas y el motor de inferencia optimiza las dosis según variables microclimáticas del lote."
+            },
+            manual: {
+                title: "Detalle Técnico: Operación y Protocolo Humano",
+                desc: "Establece el entrenamiento del personal operativo para la supervisión analítica de los nodos. En caso de alertas críticas, el factor humano valida las alarmas del sistema e interviene manualmente bajo estrictas normativas de seguridad ocupacional y ambiental."
+            }
+        };
+
+        // Alternador de Pestañas Global
         function switchTab(tabId) {
             document.querySelectorAll('.tab-content').forEach(tab => tab.classList.remove('active'));
             document.querySelectorAll('.tab-btn').forEach(btn => {
-                btn.classList.remove('bg-agtech-blue', 'text-white', 'shadow-lg', 'shadow-blue-900/30');
+                btn.classList.remove('bg-agtech-blue', 'text-white', 'shadow-lg', 'shadow-blue-500/20');
                 btn.classList.add('text-slate-400');
             });
 
             document.getElementById(tabId).classList.add('active');
             const activeBtn = document.getElementById(`btn-${tabId}`);
-            activeBtn.classList.add('bg-agtech-blue', 'text-white', 'shadow-lg', 'shadow-blue-900/30');
+            activeBtn.classList.add('bg-agtech-blue', 'text-white', 'shadow-lg', 'shadow-blue-500/20');
             activeBtn.classList.remove('text-slate-400');
+
+            const textBreadcrumb = activeBtn.innerText.trim();
+            document.getElementById('header-breadcrumb').innerText = textBreadcrumb;
         }
 
-        // 2. Controladores del Modal de Telemetría Agrícola
-        function openMockupModal(title, marginError, basePressure) {
-            document.getElementById('modal-title').innerText = title;
-            document.getElementById('modal-pressure-label').innerText = `${basePressure} PSI`;
-            document.getElementById('modal-error-label').innerText = `±${marginError}%`;
+        // Ajuste Gráfico de Diagnóstico Histórico
+        function adjustCrisis(year, value) {
+            document.getElementById(`range-label-${year}`).innerText = `${value}%`;
+            document.getElementById(`val-des-${year}`).innerText = `${value}%`;
+            document.getElementById(`bar-des-${year}`).style.height = `${value}%`;
+        }
+
+        // Lógica Dinámica: Desglose del Ecosistema
+        function showEcosystemDetail(type) {
+            const data = ecosystemDatabase[type];
+            const panel = document.getElementById('ecosystem-detail-panel');
+            const icon = document.getElementById('eco-detail-icon');
             
-            // Resetear estados del modal de seguridad antes de mostrarlo
-            document.getElementById('valve-status-label').innerText = "ABIERTA / COMPENSANDO";
-            document.getElementById('valve-status-label').className = "font-bold text-agtech-green";
-            document.getElementById('alert-failsafe-box').classList.add('hidden');
-            document.getElementById('btn-failsafe-trigger').classList.remove('hidden');
-            document.getElementById('modal-status-card').className = "p-4 bg-slate-950 rounded-lg border border-slate-800 space-y-2";
+            if(type === 'hardware') icon.innerHTML = "<i class='fa-solid fa-microchip text-agtech-green'></i>";
+            if(type === 'software') icon.innerHTML = "<i class='fa-solid fa-cloud-nodes text-agtech-blue'></i>";
+            if(type === 'manual') icon.innerHTML = "<i class='fa-solid fa-user-gear text-agtech-accent'></i>";
 
-            document.getElementById('mockup-modal').style.display = 'flex';
+            document.getElementById('eco-detail-title').innerText = data.title;
+            document.getElementById('eco-detail-desc').innerText = data.desc;
+            
+            panel.classList.remove('hidden');
         }
 
-        function closeMockupModal() {
-            document.getElementById('mockup-modal').style.display = 'none';
+        // Lógica Dinámica: Desglose Presupuestal Financiero
+        function selectControlAccount(accountKey) {
+            const account = costDatabase[accountKey];
+            const container = document.getElementById('cost-detail-items-container');
+            const titleEl = document.getElementById('cost-detail-title');
+            const subtotalEl = document.getElementById('cost-detail-subtotal');
+            const iconEl = document.getElementById('cost-detail-icon');
+
+            // Actualizar Encabezado y Estilos
+            titleEl.innerText = account.title;
+            subtotalEl.innerText = account.subtotal;
+            subtotalEl.style.color = account.color;
+            iconEl.style.color = account.color;
+
+            // Inyectar Ítems de la cuenta de control
+            container.innerHTML = "";
+            account.items.forEach(item => {
+                const row = document.createElement('div');
+                row.className = "flex justify-between items-start gap-4 p-2.5 bg-black/40 rounded-lg border border-white/5 text-xs font-mono";
+                row.innerHTML = `<span class="text-slate-300">${item.name}</span><span class="font-bold shrink-0" style="color: ${account.color}">${item.cost}</span>`;
+                container.appendChild(row);
+            });
         }
 
+        // Lanzador de modal de simulación
         function triggerFailsafeSim() {
-            // Cambiar estados del panel para demostrar a la junta el blindaje mecánico
-            document.getElementById('valve-status-label').innerText = "BLOQUEADA (ACTUADOR EN SECO)";
-            document.getElementById('valve-status-label').className = "font-bold text-red-400";
-            document.getElementById('modal-pressure-label').innerText = "0.0 PSI (CRÍTICO)";
-            document.getElementById('modal-status-card').className = "p-4 bg-red-950/20 rounded-lg border border-red-900/60 space-y-2";
-            
-            document.getElementById('btn-failsafe-trigger').classList.add('hidden');
-            document.getElementById('alert-failsafe-box').classList.remove('hidden');
-            document.getElementById('alert-failsafe-box').classList.add('flex');
+            document.getElementById('telemetry-modal').style.display = 'flex';
         }
-
-        // 3. Motor del Simulador Financiero Reactivo
-        function updateBudgetSimulation() {
-            // Capturar los valores numéricos directamente desde la interfaz del presentador
-            const cc1 = parseFloat(document.getElementById('input-cc1').value);
-            const cc2 = parseFloat(document.getElementById('input-cc2').value);
-            const cc3 = parseFloat(document.getElementById('input-cc3').value);
-            const cc4 = parseFloat(document.getElementById('input-cc4').value);
-
-            const totalBAC = cc1 + cc2 + cc3 + cc4;
-
-            // Formatear etiquetas de moneda en COP
-            const formatter = new Intl.NumberFormat('es-CO', { style: 'currency', currency: 'COP', maximumFractionDigits: 0 });
-            
-            document.getElementById('label-cc1').innerText = formatter.format(cc1);
-            document.getElementById('label-cc2').innerText = formatter.format(cc2);
-            document.getElementById('label-cc3').innerText = formatter.format(cc3);
-            document.getElementById('label-cc4').innerText = formatter.format(cc4);
-            document.getElementById('total-budget-label').innerText = formatter.format(totalBAC);
-
-            // Calcular porcentajes relativos
-            const pctCC1 = ((cc1 / totalBAC) * 100).toFixed(1);
-            const pctCC2 = ((cc2 / totalBAC) * 100).toFixed(1);
-            const pctCC3 = ((cc3 / totalBAC) * 100).toFixed(1);
-            const pctCC4 = ((cc4 / totalBAC) * 100).toFixed(1);
-
-            document.getElementById('pct-cc1').innerText = `${pctCC1}%`;
-            document.getElementById('pct-cc2').innerText = `${pctCC2}%`;
-            document.getElementById('pct-cc3').innerText = `${pctCC3}%`;
-            document.getElementById('pct-cc4').innerText = `${pctCC4}%`;
-
-            // Escalar dinámicamente la altura de los componentes del gráfico de barras mediante CSS
-            document.getElementById('bar-cc1').style.height = `${pctCC1 * 4.5}px`;
-            document.getElementById('bar-cc2').style.height = `${pctCC2 * 4.5}px`;
-            document.getElementById('bar-cc3').style.height = `${pctCC3 * 4.5}px`;
-            document.getElementById('bar-cc4').style.height = `${pctCC4 * 4.5}px`;
-        }
-
-        // Inicialización de la simulación de presupuesto al cargar la vista
-        window.onload = function() {
-            updateBudgetSimulation();
-        };
     </script>
 </body>
 </html>
